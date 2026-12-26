@@ -1,0 +1,11 @@
+{
+  "name": "ATON Autonomous Intelligence OS",
+  "short_name": "ATON",
+  "description": "Inteligência pessoal, empresarial e ambiental em PT-BR — WooTech.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101b2b",
+  "theme_color": "#101b2b",
+  "lang": "pt-BR",
+  "icons": []
+}

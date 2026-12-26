@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070709" />
+  <title>ATON | Produção — WooTech</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070709'/%3E%3Cpath d='M32 14 L50 50 L14 50 Z' fill='none' stroke='%23ff6a00' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-mark"><span>A</span>TON | Produção</div>
+      <div class="workspace-pill">Workspace: <strong>WooTech</strong></div>
+    </div>
+    <div class="topbar-right">
+      <span>Powered by <span class="woo">WooTech</span></span>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" aria-label="Menu principal">
+      <div class="woo-header">
+        <div class="w">WOOTECH</div>
+        <div class="a">▲ ATON</div>
+      </div>
+      <button class="nav-btn active" data-view="producao">▤ Produção</button>
+      <button class="nav-btn" data-view="conversas">💬 Conversas & Execução</button>
+      <button class="nav-btn" data-view="agentes">👥 Agentes & Equipes</button>
+      <button class="nav-btn" data-view="configuracoes">⚙ Configurações</button>
+    </aside>
+
+    <main class="main">
+      <!-- TELA 1: PRODUÇÃO / FILA DE EXECUÇÃO -->
+      <section id="view-producao" class="prod-grid">
+        <div>
+          <h1 class="section-title">Fila de Execução</h1>
+          <p class="section-sub">Processos em produção, em andamento e finalizados.</p>
+          <div class="queue-list" id="queue-list"></div>
+          <div style="display:flex; gap:12px; margin-top:18px; flex-wrap:wrap;">
+            <button class="btn-orange" id="start-prod-btn" type="button">▶ Iniciar Produção</button>
+            <button class="btn-outline" id="stop-prod-btn" type="button">■ Parar Produção</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="card orange-frame">
+            <h2 style="font-size:1.15rem; margin-bottom:8px;">Status da Produção</h2>
+            <p style="color:#4ade80; font-size:0.86rem; font-weight:600;" id="prod-status-label">● Sistemas operacionais</p>
+            <div class="stat-row"><span>Execuções hoje</span><strong id="exec-today">128</strong></div>
+            <div class="stat-row"><span>Tempo médio</span><strong>2 min 34 s</strong></div>
+          </div>
+
+          <div class="card" style="text-align:center; padding:24px 16px;">
+            <svg viewBox="0 0 180 180" width="150" height="150" aria-label="ATON Mascote">
+              <rect x="48" y="28" width="84" height="62" rx="28" fill="#e9ecef" stroke="#ff6a00" stroke-width="3"/>
+              <rect x="58" y="40" width="64" height="38" rx="16" fill="#09090c"/>
+              <path d="M72 60 Q79 50 86 60" stroke="#ff7a1a" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              <path d="M94 60 Q101 50 108 60" stroke="#ff7a1a" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              <path d="M84 68 Q90 73 96 68" stroke="#ff7a1a" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <rect x="38" y="46" width="10" height="24" rx="5" fill="#ff6a00"/>
+              <rect x="132" y="46" width="10" height="24" rx="5" fill="#ff6a00"/>
+              <rect x="56" y="96" width="68" height="58" rx="18" fill="#dce0e6" stroke="#ff6a00" stroke-width="2.5"/>
+              <path d="M90 108 L104 132 L76 132 Z" fill="none" stroke="#ff6a00" stroke-width="3.5" stroke-linejoin="round"/>
+            </svg>
+            <p style="color:var(--muted); font-size:0.82rem; margin-top:6px;">ATON pronto para delegações</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TELA 2: CONVERSAS & EXECUÇÃO EM TEMPO REAL -->
+      <section id="view-conversas" class="chat-layout hidden">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <div>
+              <h2 style="font-size:1.1rem;">Conversa principal</h2>
+              <p style="color:var(--muted); font-size:0.78rem;">Delegue tarefas ao ATON, a um agente ou a uma equipe inteira.</p>
+            </div>
+            <select id="delegate-target" style="background:#0b0c10; color:#fff; border:1px solid var(--orange-border); border-radius:8px; padding:6px 10px; font-size:0.82rem;"></select>
+          </div>
+
+          <div class="chat-box" id="chat-box">
+            <div class="msg user">
+              <div class="msg-meta"><strong>Paulo</strong> · 14:27</div>
+              <div class="msg-bubble">Aton, verifique a infraestrutura e delegue a correção ao time DevOps.</div>
+            </div>
+            <div class="msg aton">
+              <div class="msg-meta"><strong>ATON</strong> · 14:27</div>
+              <div class="msg-bubble">Tarefa delegada. Estou acompanhando os testes e a validação.</div>
+            </div>
+          </div>
+
+          <div class="exec-card">
+            <div class="exec-head">
+              <div>
+                <strong style="font-size:0.95rem;">⚙ Execução em andamento</strong>
+                <div style="color:var(--muted); font-size:0.76rem;" id="exec-subtitle">Pronto para executar sua próxima delegação</div>
+              </div>
+              <button class="btn-danger" id="interrupt-btn" type="button">■ Interromper</button>
+            </div>
+            <div class="stepper">
+              <div class="step-item done" id="step-1">1. Diagnóstico<br><small>Concluído</small></div>
+              <div class="step-item active" id="step-2">2. Execução<br><small>Em andamento</small></div>
+              <div class="step-item" id="step-3">3. Validação<br><small>Pendente</small></div>
+            </div>
+            <div class="terminal" id="exec-logs">
+              <div>[14:28:11] <span class="info">[INFO]</span> Iniciando diagnóstico da infraestrutura...</div>
+              <div>[14:28:24] <span class="info">[INFO]</span> Diagnosticado: instabilidade no worker-02.</div>
+              <div>[14:29:03] <span class="exec">[EXEC]</span> Delegando correção ao time DevOps...</div>
+              <div>[14:29:24] <span class="info">[INFO]</span> Aguardando comando ou validação...</div>
+            </div>
+          </div>
+
+          <form class="cmd-bar" id="command-form">
+            <input id="command-input" type="text" placeholder="Digite ou delegue uma tarefa para o agente/equipe..." />
+            <button class="cmd-send" type="submit" title="Enviar">➤</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="tabs">
+            <button class="tab-btn active" type="button">Execução</button>
+            <button class="tab-btn" type="button">Agentes</button>
+            <button class="tab-btn" type="button">Logs</button>
+          </div>
+          <h3 style="font-size:0.92rem; margin-bottom:8px;">Agentes conectados</h3>
+          <div id="connected-agents-list" style="display:flex; flex-direction:column; gap:8px; font-size:0.82rem;"></div>
+        </div>
+      </section>
+
+      <!-- TELA 3: CRIAR AGENTES E EQUIPES -->
+      <section id="view-agentes" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
+        <div class="form-grid">
+          <div class="card orange-frame">
+            <h2 style="font-size:1.1rem; margin-bottom:10px;">+ Criar Agente de IA</h2>
+            <form id="create-agent-form">
+              <div class="field"><label>Nome do agente</label><input id="agent-name" required placeholder="Ex: DevOps Senior" /></div>
+              <div class="field"><label>Especialidade / Papel</label><input id="agent-role" required placeholder="Ex: Infraestrutura e deploy" /></div>
+              <div class="field"><label>Instruções (System Prompt)</label><textarea id="agent-prompt" rows="3" required placeholder="Descreva o que este agente sabe fazer e como deve responder..."></textarea></div>
+              <button class="btn-orange" type="submit">Criar Agente</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2 style="font-size:1.1rem; margin-bottom:10px;">+ Criar Equipe de Agentes</h2>
+            <form id="create-team-form">
+              <div class="field"><label>Nome da equipe</label><input id="team-name" required placeholder="Ex: Equipe de Software" /></div>
+              <div class="field"><label>Objetivo da equipe</label><input id="team-goal" required placeholder="Ex: Desenvolver, testar e entregar features" /></div>
+              <div class="field"><label>Selecionar agentes (segure Ctrl para vários)</label><select id="team-members" multiple size="4"></select></div>
+              <button class="btn-orange" type="submit">Criar Equipe</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1rem;">Agentes cadastrados</h3>
+          <div class="agent-list" id="agents-grid"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1rem;">Equipes criadas</h3>
+          <div class="agent-list" id="teams-grid"></div>
+        </div>
+      </section>
+
+      <!-- TELA 4: CONFIGURAÇÕES (FreeLLM) -->
+      <section id="view-configuracoes" class="card hidden">
+        <h2 style="font-size:1.2rem; margin-bottom:8px;">Configurações · FreeLLM</h2>
+        <p style="color:var(--muted); font-size:0.84rem; margin-bottom:16px;">Cadastre sua chave FreeLLM para que seus agentes e equipes executem tarefas reais.</p>
+        <div style="max-width:480px;">
+          <div class="field"><label>URL base FreeLLM</label><input id="freellm-base-url" type="text" value="https://free.wootech.com.br/v1" /></div>
+          <div class="field">
+            <label>Chave de API FreeLLM</label>
+            <div style="display:flex; gap:8px;">
+              <input id="freellm-api-key" type="password" placeholder="Cole sua chave..." style="flex:1;" />
+              <button class="btn-outline" id="toggle-freellm-key" type="button">Mostrar</button>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:8px;">
+            <button class="btn-orange" id="save-freellm-key" type="button">Salvar chave</button>
+            <button class="btn-outline" id="clear-freellm-key" type="button">Remover</button>
+          </div>
+          <p id="freellm-key-status" style="margin-top:10px; font-size:0.82rem; color:var(--muted);"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js?v=4"></script>
+</body>
+</html>
